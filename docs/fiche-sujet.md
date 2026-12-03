@@ -1,50 +1,63 @@
-# Fiche sujet (J1, à faire valider par l'enseignant)
+# Fiche sujet : Jaguar Metrics
 
-> Une page maximum, à remplir pendant le TP de la J1, puis à placer dans votre dépôt sous `docs/fiche-sujet.md`.
-> C'est une **première intuition** de découpage, pas encore une conception : elle sera confrontée au cours, et argumentée dans un ADR, en J2. Gardez cette version initiale telle quelle : l'écart avec votre ADR fait partie du recul attendu.
+**Groupe :** MCL
 
-**Groupe :** ____  **Membres :** ______________________________
+**Membres :** Mehdi, Lucas, Charles
 
 ## 1. Contexte
 
-En 3 à 5 lignes : quel problème, pour qui ? Si le sujet s'inspire de votre entreprise, anonymisez-le.
+À l'hôpital, les soignants ne peuvent pas rester en permanence auprès de chaque patient. Jaguar Metrics mesure la SpO2 (oxygène dans le sang), la fréquence cardiaque et la température des patients, garde l'historique et prévient les soignants quand une valeur est anormale.
+
+On repart d'un ancien projet de Mehdi, qui utilise déjà RabbitMQ et MySQL avec des capteurs simulés. Aujourd'hui, un seul programme Java enregistre les mesures et les alertes. On veut le séparer en plusieurs services.
 
 ## 2. Acteurs
 
 | Acteur | Ce qu'il fait dans le système |
 | --- | --- |
-| | |
+| Soignant | Regarde les mesures en direct et l'historique, prend en charge les alertes |
+| Administrateur | Ajoute les patients et les capteurs, règle les seuils d'alerte |
+| Capteur (simulé) | Envoie une mesure toutes les quelques secondes |
 
-## 3. Parcours principal (celui que l'enseignant rejouera)
+## 3. Parcours principal
 
-1. …
-2. …
-3. …
+1. L'administrateur ajoute un patient fictif et lui associe un capteur.
+2. Le simulateur envoie des mesures normales, visibles sur le tableau de bord.
+3. On envoie une mesure anormale (SpO2 à 82 %).
+4. Une alerte critique s'affiche sur le tableau de bord.
+5. Le soignant prend en charge l'alerte et consulte l'historique du patient.
 
-## 4. Services envisagés (au moins 3, provisoire)
+## 4. Services
 
-| Service | Rôle (une ligne) | Données qu'il possède |
+| Service | Rôle | Données |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| `patients` | Gère les patients et leurs capteurs | Patients, capteurs |
+| `mesures` | Vérifie et enregistre les mesures reçues | Mesures |
+| `alertes` | Compare les mesures aux seuils et gère les alertes | Alertes, seuils |
 
-## 5. Échange asynchrone envisagé (au moins un)
+Il y a aussi un simulateur de capteurs et un tableau de bord web, qui n'ont pas de base de données.
 
-Producteur → événement → consommateur(s), et pourquoi cet échange n'est pas synchrone :
+## 5. Échange asynchrone
+
+`mesures` → événement `mesure.enregistree` → `alertes`
+
+Les capteurs envoient des mesures en continu. Si `alertes` est en panne, `mesures` doit quand même pouvoir les enregistrer. Les messages restent dans la file RabbitMQ et `alertes` les traite quand il redémarre.
 
 ## 6. Données
 
-- Nature des données manipulées : …
-- [ ] Données **synthétiques** ou anonymisées uniquement
+Les patients sont fictifs et les mesures sont générées par le simulateur. On n'utilise pas de vraies données de santé.
 
-## 7. Composant IA (facultatif, valorisé jusqu'à +1)
+- [x] Données synthétiques ou anonymisées uniquement
 
-Quel modèle, pour quelle tâche ? Que fait l'application si le modèle ne répond pas ?
+## 7. Composant IA
 
-## 8. Stack envisagée
+Pas prévu pour l'instant.
 
-Back-end Java (Spring Boot, Quarkus…) imposé. Front, base de données et broker :
+## 8. Stack
+
+- Back-end : Java 17, Spring Boot
+- Front : Node.js (Express, Socket.IO), repris de l'ancien projet
+- Base de données : MySQL 8, une base par service
+- Broker : RabbitMQ
 
 ---
 
