@@ -61,14 +61,4 @@ Pas prévu pour l'instant.
 
 ---
 
-### Validation enseignant
-
-| Vérification | OK |
-| --- | --- |
-| Au moins 3 services avec de la logique métier et de la persistance (CDC-01) | ☐ |
-| Au moins un échange asynchrone plausible (CDC-02) | ☐ |
-| Parcours principal réaliste, rejouable en quelques minutes | ☐ |
-| Aucune donnée réelle | ☐ |
-| Taille compatible avec les 4 journées | ☐ |
-
-Décision : ☐ validé  ☐ validé avec réserves : ________________  ☐ à revoir
+✅ Validé par l'enseignant
