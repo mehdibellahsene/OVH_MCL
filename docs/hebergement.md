@@ -103,7 +103,7 @@ Il n'y a pas d'accès SSH : le port 22 est fermé et aucune clé n'est installé
 
 | Identité | Droits | Utilisée par | Où est le secret | Comment le révoquer |
 | --- | --- | --- | --- | --- |
-| Utilisateur OpenStack « Mehdi-Lucas-Charles » | Calcul, réseau, groupes de sécurité, volumes, load balancer | CLI et provider `openstack` | Mot de passe demandé par `openrc.sh`, jamais écrit dans le fichier | Espace client, Utilisateurs et rôles : changer le mot de passe ou supprimer l'utilisateur |
+| Utilisateur OpenStack « Mehdi-Lucas-Charles » | Quatre rôles : Compute Operator, Network Operator, Volume Operator et LoadBalancer Operator. Pas de rôle Administrator | CLI et provider `openstack` | Mot de passe demandé par `openrc.sh`, jamais écrit dans le fichier | Espace client, Utilisateurs et rôles : changer le mot de passe ou supprimer l'utilisateur |
 | Compte de service OVHcloud | API OVHcloud du projet, droits donnés par l'enseignant | Provider `ovh` | `openrc.sh` sur nos PC, ignoré par Git | Demander à l'enseignant de le supprimer |
 | Utilisateur S3 de l'application (`ovh_cloud_project_user.assets`) | Lire, écrire et supprimer dans `mcl-assets-…` seulement | Tests avec la CLI `aws` | État Terraform distant | `terraform apply -replace=ovh_cloud_project_user_s3_credential.assets` |
 | Utilisateur S3 de l'état (`ovh_cloud_project_user.tfstate`) | Lire, écrire et supprimer dans `mcl-tfstate-…` seulement | Backend Terraform | État local du bootstrap, sur le PC de Charles | `terraform -chdir=bootstrap apply -replace=ovh_cloud_project_user_s3_credential.tfstate` |

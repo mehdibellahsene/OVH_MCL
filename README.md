@@ -27,7 +27,7 @@ Internet ─► IP flottante ─► Load balancer ─► web-0 et web-1 (réseau
 
 - Un terminal Linux ou WSL avec Terraform 1.6 ou plus, la CLI OpenStack avec l'extension Octavia, la CLI AWS v2 et Git. TFLint et Checkov servent à la validation.
 - Un projet Public Cloud OVHcloud avec un réseau privé (vRack) activé.
-- Un utilisateur OpenStack avec les droits sur le calcul, le réseau, les groupes de sécurité, les volumes et le load balancer.
+- Un utilisateur OpenStack avec les rôles Compute Operator, Network Operator, Volume Operator et LoadBalancer Operator. Network Operator suffit pour les groupes de sécurité.
 - Un compte de service OVHcloud (`OVH_CLIENT_ID` et `OVH_CLIENT_SECRET`).
 
 Aucun secret n'est dans le dépôt. Les fichiers `openrc.sh`, `terraform.tfvars`, `backend.hcl` et les états sont ignorés par Git.
