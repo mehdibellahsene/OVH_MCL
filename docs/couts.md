@@ -58,7 +58,7 @@ Avec de vraies données de santé, il faudrait ajouter le support Business ou En
 
 | Date | Estimé | Relevé dans le *Cost center* | Écart et explication |
 | --- | --- | --- | --- |
-| 03 et 04/12/2026 | environ 0,07 € HT | à relever | Nos durées sont arrondies à quelques minutes, et le stockage est compté par tranche d'une heure |
+| 03 et 04/12/2026 | environ 0,07 € HT | 0,28 € pour tout le projet | Le projet est partagé avec d'autres groupes, donc ce montant compte aussi leurs ressources. On refera la comparaison quand on aura notre propre projet |
 
 Durées utilisées pour l'estimation :
 
@@ -79,7 +79,7 @@ Durées utilisées pour l'estimation :
 
 ## 6. Alerte et teardown
 
-**Alerte de budget :** seuil de 3,00 €, relevé le 03/12/2026. OVHcloud envoie un mail quand la consommation prévue dépasse le seuil. Rien n'est coupé, il faut détruire soi-même.
+**Alerte de budget :** seuil de 3,00 €, relevé le 03/12/2026. OVHcloud envoie un mail quand la consommation prévue dépasse le seuil. Rien n'est coupé, il faut détruire soi-même. Pour l'instant, le projet est partagé avec d'autres groupes, donc le seuil compte aussi leurs ressources.
 
 **Destruction**, depuis le dossier `infra/`, dans un terminal préparé comme dans le [README](../README.md#déployer) :
 
@@ -105,6 +105,6 @@ done
 openstack network list | grep mcl
 ```
 
-Sortie attendue : seulement les titres `== …`, sans aucune ligne en dessous. C'est ce qu'on a obtenu le 04/12/2026 à 14 h.
+Sortie attendue : seulement les titres `== …`, sans aucune ligne en dessous. C'est ce qu'on a obtenu le 04/12/2026 à 14 h. Si une ressource apparaît sans le préfixe `mcl`, elle est à un autre groupe : ne pas la supprimer.
 
 **Ce qui reste volontairement :** le bucket d'état `mcl-tfstate-…`, jusqu'à la fin du module. Sa suppression est décrite dans le [README](../README.md#fin-du-module).

@@ -37,7 +37,7 @@
 
 | | |
 | --- | --- |
-| Fournisseur, projet | OVHcloud Public Cloud, projet du groupe MCL |
+| Fournisseur, projet | OVHcloud Public Cloud, projet partagé avec d'autres groupes pour l'instant. Nos ressources portent le préfixe `mcl`. Chaque groupe aura son propre projet plus tard |
 | Région, zones | DE1 (Francfort), une seule zone (`nova`). Stockage objet dans la région `DE` |
 | Environnements | Cloud uniquement en J1. L'application en local arrive en J2 |
 | Point d'entrée | `terraform output -raw app_url`. L'adresse change à chaque recréation |

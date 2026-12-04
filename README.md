@@ -101,7 +101,8 @@ AWS_ACCESS_KEY_ID=$KEY AWS_SECRET_ACCESS_KEY=$SECRET \
 
 terraform destroy               # 24 destroyed
 
-# Contrôle : toutes les listes doivent être vides
+# Contrôle : il ne doit rester aucune ressource à notre préfixe (mcl).
+# Le projet est partagé pour l'instant : ne pas supprimer celles des autres groupes.
 for r in "server" "volume" "volume snapshot" "floating ip" "router" "loadbalancer"; do
   echo "== $r"; openstack $r list
 done
