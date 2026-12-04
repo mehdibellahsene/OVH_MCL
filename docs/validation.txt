@@ -1,0 +1,52 @@
+Validation du code Terraform (dossier infra/), 04/12/2026 13:22
+Terraform 1.17.3, TFLint 0.66.0, Checkov 3.4.14
+
+$ terraform fmt -check -recursive
+[code de sortie : 0]
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+[code de sortie : 0]
+
+$ terraform -chdir=bootstrap validate -no-color
+Success! The configuration is valid.
+[code de sortie : 0]
+
+$ tflint --recursive
+[code de sortie : 0]
+
+$ checkov -d . --compact
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.14 
+
+terraform scan results:
+
+Passed checks: 5, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_OPENSTACK_4: "Ensure that instance does not use basic credentials"
+	PASSED for resource: openstack_compute_instance_v2.web[0]
+	File: /compute.tf:2-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/openstack-policies/openstack-policy-index/ensure-openstack-instance-does-not-use-basic-credentials
+Check: CKV_OPENSTACK_4: "Ensure that instance does not use basic credentials"
+	PASSED for resource: openstack_compute_instance_v2.web[1]
+	File: /compute.tf:2-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/openstack-policies/openstack-policy-index/ensure-openstack-instance-does-not-use-basic-credentials
+Check: CKV_OPENSTACK_1: "Ensure no hard coded OpenStack password, token, or application_credential_secret exists in provider"
+	PASSED for resource: openstack.default
+	File: /providers.tf:9-11
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/openstack-policies/openstack-secrets-policies/bc-openstack-1
+Check: CKV_OPENSTACK_2: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22 (tcp / udp)"
+	PASSED for resource: openstack_networking_secgroup_rule_v2.http_in
+	File: /security.tf:9-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/openstack-policies/openstack-policy-index/bc-openstack-networking-1
+Check: CKV_OPENSTACK_3: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389 (tcp / udp)"
+	PASSED for resource: openstack_networking_secgroup_rule_v2.http_in
+	File: /security.tf:9-18
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/openstack-policies/openstack-policy-index/bc-openstack-networking-2
+[code de sortie : 0]
