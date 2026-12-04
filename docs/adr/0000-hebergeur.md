@@ -25,7 +25,7 @@ On utilise le S3 managé car l'héberger nous-mêmes demanderait plusieurs serve
 | Critère | Poids pour notre sujet | OVHcloud | Option B : Scaleway | Option C : AWS | Sources |
 | --- | --- | --- | --- | --- | --- |
 | Droit applicable, localisation des données | Fort si les données deviennent réelles | Société française, données en Allemagne avec DE1 | Société française, région Paris | Maison mère américaine : des autorités américaines peuvent demander des données, même stockées à Paris | 1, 2, 3, 4 |
-| Certification HDS, service par service | Fort si les données deviennent réelles | Instances, Block Storage, Object Storage, registry et bases managées. La gateway et le load balancer ne sont pas dans la liste. Support Business ou Enterprise obligatoire | Instances, Block et Object Storage, VPC. Contrat HDS et support Business ou Enterprise obligatoires | Services couverts par ISO 27001, régions Paris et Francfort comprises | 5, 6, 7 |
+| Certification HDS, service par service | Fort si les données deviennent réelles | Instances, Block Storage, Object Storage, registry et bases managées. La gateway et le load balancer ne sont pas dans la liste. Support Business ou Enterprise obligatoire | Instances, Block et Object Storage, VPC, load balancer et Kubernetes. Le registry et les bases managées ne sont pas dans la liste. Contrat HDS et support Business ou Enterprise obligatoires | Services couverts par ISO 27001, régions Paris et Francfort comprises | 5, 6, 7 |
 | Services managés utiles | Moyen | Kubernetes, registry, MySQL, S3. Pas de RabbitMQ managé | Kubernetes, registry, MySQL, S3. Pas de RabbitMQ managé | Kubernetes, registry, MySQL, S3 et RabbitMQ (Amazon MQ) | 8, 9, 10 |
 | Coût mensuel estimé, infra de la J1 | Fort | 26 € HT | 59 € HT | 97 € HT | 8, 9, 11 |
 | Réversibilité | Moyen | API OpenStack, standard et ouverte, et S3 | API propre à Scaleway, S3 | API propre à AWS, S3 | 12 |
@@ -43,7 +43,7 @@ Le coût compare la même infra partout, allumée 730 h : 2 petites VM avec 2 Go
 3. Scaleway, [conditions générales 2026](https://www-uploads.scaleway.com/Conditions_Generales_de_Services_v2026_a0028de41c.pdf) : siège à Paris.
 4. CNIL, [les risques d'accès des autorités étrangères](https://cnil.fr/fr/cloud-les-risques-dune-certification-europeenne-permettant-lacces-des-autorites-etrangeres), 19/07/2024.
 5. OVHcloud, [produits certifiés HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification), page du 02/06/2026. Elle cite encore la version 2018 du référentiel, alors que la version 2 est obligatoire depuis le 16/05/2026 (source 7). Avant d'y mettre de vraies données, il faudrait vérifier sur la [liste officielle de l'ANS](https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies).
-6. Scaleway, [certification HDS](https://www.scaleway.com/fr/security-and-compliance/hds/).
+6. Scaleway, [certification HDS](https://www.scaleway.com/fr/security-and-compliance/hds/). Scaleway y déclare aussi ne pas être qualifié SecNumCloud 3.2, et ne pas être exposé à un accès imposé par la loi d'un pays hors de l'Espace économique européen.
 7. AWS, [certification HDS](https://aws.amazon.com/fr/compliance/hds/) : version 2 obtenue le 21/04/2026.
 8. OVHcloud, [catalogue public des prix](https://eu.api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR). Le détail est dans [couts.md](../couts.md).
 9. Scaleway, [catalogue public des prix](https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products).
@@ -56,7 +56,7 @@ Le coût compare la même infra partout, allumée 730 h : 2 petites VM avec 2 Go
 
 Pour le module, oui, on aurait aussi pris OVHcloud : c'est l'option la moins chère des trois, et OpenStack nous fait comprendre ce qu'il y a derrière un cloud. AWS aurait été plus rapide à prendre en main et propose RabbitMQ managé, mais coûte presque quatre fois plus cher pour cette infra.
 
-Pour une vraie mise en service dans un hôpital, on resterait chez un hébergeur européen, mais pas dans DE1. On prendrait la région Paris d'OVHcloud, qui a trois zones, avec l'option HDS.
+Pour une vraie mise en service dans un hôpital, on resterait chez un hébergeur européen, mais pas dans DE1. On prendrait la région Paris d'OVHcloud, qui a trois zones, avec l'option HDS. Il faudrait d'abord demander à OVHcloud si le load balancer et la gateway sont couverts, car ils ne sont pas dans sa liste. Scaleway, lui, couvre son load balancer.
 
 ## Conséquences
 
